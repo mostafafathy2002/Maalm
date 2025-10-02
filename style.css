@@ -220,7 +220,7 @@
             text-align: center;
             cursor: pointer;
         }
-        
+
         .feature-card:hover {
             background: rgba(24, 90, 190, 0.212);
             transform: translateY(-10px);
@@ -257,80 +257,9 @@
             padding: 0px 0 15px;
         }
 
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        .footer-logo {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            display: inline-block;
-        }
-
-        .footer-description {
-            margin-bottom: 20px;
-            color: #cbd5e1;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 15px;
-        }
-
-        .social-link {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-        }
-
-        .social-link:hover {
-            background: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        .footer-heading {
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-heading::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 3px;
-            background: var(--primary);
-        }
-
-        .footer-links li {
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            color: #cbd5e1;
-            transition: var(--transition);
-        }
-
-        .footer-links a:hover {
-            color: white;
-            padding-left: 5px;
-        }
-
         .footer-bottom {
             text-align: center;
-            padding-top: 30px;
+            padding-top: 20px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             color: #94a3b8;
             font-size: 0.9rem;
@@ -388,20 +317,18 @@
 
             .nav-menu {
                 position: fixed;
-                top: 80px;
-                left: -100%;
+                top: 66px;
                 flex-direction: column;
-                background: white;
                 width: 100%;
                 text-align: center;
                 transition: 0.3s;
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
                 padding: 20px 0;
                 gap: 20px;
             }
 
             .nav-menu.active {
                 left: 0;
+                background-color: #1253af9d;
             }
 
             .hamburger {
