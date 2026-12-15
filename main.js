@@ -69,29 +69,77 @@ document.querySelectorAll(".feature-card").forEach((card) => {
   observer.observe(card);
 });
 
-// Contact
+// Contact form
+// This page has no server behind it yet, so the form checks what was typed and
+// says plainly that nothing was sent instead of faking a success message.
 
-if (!formData.name || !formData.email || !formData.message) {
-  alert("Please fill in all fields");
-  return;
+const form = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function clearFieldError(input) {
+  input.classList.remove("is-invalid");
+  const existing = input.parentElement.querySelector(".field-error");
+  if (existing) existing.remove();
 }
 
-submitButton.disabled = true;
-submitButton.textContent = "Sending...";
+function showFieldError(input, message) {
+  clearFieldError(input);
+  input.classList.add("is-invalid");
+  const error = document.createElement("span");
+  error.className = "field-error";
+  error.textContent = message;
+  input.parentElement.appendChild(error);
+}
 
-try {
-  await new Promise((resolve) => setTimeout(resolve, 1500));
+function setStatus(message, kind) {
+  formStatus.textContent = message;
+  formStatus.className = "form-status" + (kind ? " is-" + kind : "");
+}
 
-  successMessage.classList.remove("hidden");
+if (form && formStatus) {
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const messageInput = document.getElementById("message");
 
-  form.reset();
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  setTimeout(() => {
-    successMessage.classList.add("hidden");
-  }, 3000);
-} catch (error) {
-  alert("Something went wrong. Please try again.");
-} finally {
-  submitButton.disabled = false;
-  submitButton.textContent = "Send Message";
+    const problems = [];
+
+    if (!nameInput.value.trim()) {
+      showFieldError(nameInput, "Please enter your name.");
+      problems.push(nameInput);
+    } else {
+      clearFieldError(nameInput);
+    }
+
+    if (!emailPattern.test(emailInput.value.trim())) {
+      showFieldError(emailInput, "Please enter a valid email address.");
+      problems.push(emailInput);
+    } else {
+      clearFieldError(emailInput);
+    }
+
+    if (!messageInput.value.trim()) {
+      showFieldError(messageInput, "Please write a message.");
+      problems.push(messageInput);
+    } else {
+      clearFieldError(messageInput);
+    }
+
+    if (problems.length > 0) {
+      setStatus("Please fix the highlighted fields and try again.", "error");
+      problems[0].focus();
+      return;
+    }
+
+    setStatus(
+      "Thanks, " +
+        nameInput.value.trim() +
+        ". This form is not connected to a mail service yet, so your message was not sent.",
+      "info"
+    );
+  });
 }

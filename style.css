@@ -196,8 +196,15 @@
         /* Features Section */
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 30px;
+        }
+
+        /* Four cards: two per row on desktop instead of 3 + 1 orphan */
+        @media screen and (min-width: 992px) {
+            .features-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         .feature-card {
@@ -338,6 +345,32 @@
             cursor: not-allowed;
         }
 
+        .form-status {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+
+        .form-status.is-error {
+            color: #b91c1c;
+        }
+
+        .form-status.is-info {
+            color: #1d4ed8;
+        }
+
+        .field-error {
+            margin-top: 0.35rem;
+            font-size: 0.85rem;
+            color: #b91c1c;
+        }
+
+        .input-field.is-invalid,
+        .textarea-field.is-invalid {
+            border-color: #b91c1c;
+        }
+
         /* Footer */
         footer {
             background-color: #1e293b;
@@ -406,17 +439,25 @@
             .nav-menu {
                 position: fixed;
                 top: 66px;
-                flex-direction: column;
+                left: 0;
                 width: 100%;
+                flex-direction: column;
                 text-align: center;
-                transition: 0.3s;
                 padding: 20px 0;
                 gap: 20px;
+                background-color: rgba(18, 83, 175, 0.97);
+                backdrop-filter: blur(6px);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+                transform: translateY(-120%);
+                opacity: 0;
+                visibility: hidden;
+                transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
             }
 
             .nav-menu.active {
-                left: 0;
-                background-color: #1253af9d;
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
             }
 
             .hamburger {
