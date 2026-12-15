@@ -1,0 +1,35 @@
+name: normalize-uploads
+on:
+  push:
+    paths:
+      - '.github/workflows/normalize-uploads.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Put uploaded files in place
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for t in index.html main.js style.css favicon.svg; do
+            for f in *-$t; do
+              echo "moving $f -> $t"
+              mv -f "$f" "$t"
+            done
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch .github/workflows/normalize-uploads.yml
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Put uploaded files in place and remove the temporary workflow"
+            git push origin HEAD:main
+          fi
